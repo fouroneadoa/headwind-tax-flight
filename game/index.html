@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEADWIND TAX — low air is fast and rough, high air is calm and taxed, the storm collects</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #1b2a33; height: 100%; overflow: hidden; }
+  #wrap { position: fixed; inset: 0; display: grid; place-items: center;
+          background: radial-gradient(120% 120% at 30% 20%, #2c4250 0%, #16232b 70%); }
+  canvas { width: min(100vw, calc(100vh * 1.6)); height: auto; display: block;
+           box-shadow: 0 18px 60px rgba(0,0,0,.55); }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="800"></canvas></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
