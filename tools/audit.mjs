@@ -4,6 +4,7 @@ import {
   TITLE, TIERS, ROUTE_NM, BASE_KT, LEDGER, LEDGER_TOTAL,
   SCOPE, MORNING_STATES, fmtTime,
 } from '../game/src/data.js';
+import { shotState } from '../game/src/scenes.js';
 
 let fails = 0;
 const check = (name, ok, detail = '') => {
@@ -61,6 +62,13 @@ mornings.forEach((m, i) => {
     winners.length === 1 && winners[0] === MORNING_STATES[i].winner,
     MORNING_STATES[i].state + ' -> [' + winners.join(', ') + ']');
 });
+
+// Frame/ledger consistency: every frame shows the ledger's cargo 88 / hull 91.
+for (const n of [0, 1]) {
+  const st = shotState(n);
+  check('shot ' + n + ' cargo/hull match ledger (88/91)',
+    st.cargo === 88 && st.hull === 91, 'cargo ' + st.cargo + '%, hull ' + st.hull + '%');
+}
 
 // Storm arithmetic: LOW/MID outrun the 88 kt wall, HIGH is reeled in.
 check('storm: LOW +22, MID +8, HIGH -10 vs wall',

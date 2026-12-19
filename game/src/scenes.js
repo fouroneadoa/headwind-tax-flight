@@ -29,15 +29,15 @@ export function shotState(n) {
   if (n === 0) {
     // Climax: MID layer, monsoon wall 0.8 km behind, ring + strip ahead.
     Object.assign(st, {
-      tier: 1, x: 0.12, progress: 0.38, elapsed: 47, fuel: 31, cargo: 97,
-      hull: 100, ringsHit: 2, stormKm: 0.8, rivalGapS: 12, score: LEDGER_TOTAL,
+      tier: 1, x: 0.12, progress: 0.38, elapsed: 47, fuel: 31, cargo: 88,
+      hull: 91, ringsHit: 2, stormKm: 0.8, rivalGapS: 12, score: LEDGER_TOTAL,
       bank: -0.045, showLedger: true,
     });
   } else if (n === 1) {
     // The LOW layer collects its price: turbulence over the dike, cargo shaking.
     Object.assign(st, {
       tier: 0, x: -0.18, progress: 0.55, elapsed: 62, fuel: 26, cargo: 88,
-      hull: 94, ringsHit: 3, stormKm: 0.5, rivalGapS: 19, score: 912,
+      hull: 91, ringsHit: 3, stormKm: 0.5, rivalGapS: 19, score: 912,
       bank: -0.16, shake: 1, cargoShake: true, showLedger: false,
       headlineSub: 'you bought the tailwind — now pay the turbulence',
     });
@@ -123,7 +123,7 @@ function drawLowLayerCallout(ctx, st) {
   text(ctx, 'LOW LAYER BILL', 34, 494, 14, '#ffb98a', 'left', 900);
   text(ctx, 'CARGO 88%  (−12%)', 34, 522, 21, '#ffffff', 'left', 900);
   text(ctx, 'ETA 1:40 · STORM 0.5 KM', 34, 550, 15.5, '#ffd9a0', 'left', 800);
-  text(ctx, 'rock & dike risk: hull 94%', 34, 574, 14, '#dfe9e4', 'left', 700);
+  text(ctx, 'rock & dike risk: hull 91%', 34, 574, 14, '#dfe9e4', 'left', 700);
 }
 
 // --------------------------------------------------------------- atlas (F2)
